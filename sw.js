@@ -1,5 +1,5 @@
 /* Escaner-IA · SkyNet Genesis — service worker: funciona sin internet después de la primera visita */
-const CACHE = 'escaner-ia-v1.0.0';
+const CACHE = 'escaner-ia-v1.0.1';
 const BASE = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icono.svg', 'icono-192.png', 'icono-512.png', 'libs/jscanify.js', 'libs/jspdf.umd.min.js'];
 const OPENCV = 'https://cdn.jsdelivr.net/npm/jscanify@1.4.3/src/opencv.js';
 self.addEventListener('install', e => {

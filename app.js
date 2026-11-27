@@ -5,7 +5,7 @@
 
 /* ================= CONFIGURACIÓN ================= */
 const CFG = {
-  version: '1.0.0',
+  version: '1.0.1',
   precio: 3900,                       // pago único, en pesos
   gratis: 3,                          // documentos gratis antes de pedir la compra
   plan: 'escaner-ia:licencia',        // plan del firmador central de Bold
@@ -774,24 +774,24 @@ async function pagar() {
     const u = `${CFG.firmador}?plan=${encodeURIComponent(plan)}&empresa=${encodeURIComponent(dispositivo())}&meses=1&volver=${encodeURIComponent(CFG.volver)}`;
     const r = await fetch(u, { cache: 'no-store' }); const j = await r.json();
     // VERIFICAR al conectar: nombres de campos que devuelve bold-firma.php
-    const orden = j.orderId || j.order_id || j.orden || j.referencia;
-    const valor = j.amount || j.valor || CFG.precio;
-    const llave = j.apiKey || j.api_key || j.llave;
-    const firma = j.integritySignature || j.integrity_signature || j.firma || j.hash;
+    if (!j || j.ok === false) throw new Error('firmador: ' + (j && j.error));
+    const orden = j.orderId || j.order_id || j.orden;
+    const valor = j.amount || CFG.precio;
+    const llave = j.apiKey || j.api_key;
+    const firma = j.signature || j.integritySignature || j.integrity_signature;
     if (!orden || !llave || !firma) throw new Error('respuesta del firmador incompleta');
     ls.set('pedido', { orden, fecha: Date.now() });
-    const s = document.createElement('script');
-    s.setAttribute('data-bold-button', 'dark-L');
-    s.setAttribute('data-order-id', orden); s.setAttribute('data-currency', 'COP'); s.setAttribute('data-amount', String(valor));
-    s.setAttribute('data-api-key', llave); s.setAttribute('data-integrity-signature', firma);
-    s.setAttribute('data-description', j.descripcion || j.description || 'Escaner-IA - Version completa (pago unico)');
-    s.setAttribute('data-redirection-url', CFG.volver); s.setAttribute('data-render-mode', 'embedded');
-    s.src = 'https://checkout.bold.co/library/boldPaymentButton.js';
-    const caja = document.createElement('div'); caja.style.cssText = 'position:fixed;left:-9999px'; caja.appendChild(s); document.body.appendChild(caja);
-    // El botón de Bold se crea solo; se pulsa por el usuario
-    await espera(1500); cargando(false);
-    const b = caja.querySelector('button, bold-payment-button, [role=button]');
-    if (b) b.click(); else { caja.style.cssText = 'margin:12px 0'; $('#cajaPlan').appendChild(caja); toast('Toque el botón de Bold para pagar.'); }
+    if (!window.BoldCheckout) {
+      await new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'https://checkout.bold.co/library/boldPaymentButton.js'; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+      for (let i = 0; i < 20 && !window.BoldCheckout; i++) await espera(150);
+    }
+    cargando(false);
+    const pago = new BoldCheckout({
+      orderId: orden, currency: j.currency || 'COP', amount: String(valor), apiKey: llave,
+      integritySignature: firma, description: j.description || 'Escaner-IA - Version completa (pago unico)',
+      redirectionUrl: j.redirectionUrl || CFG.volver
+    });
+    pago.open();
   } catch (e) {
     console.error(e); cargando(false);
     toast('No se pudo abrir el pago en este momento. Intente de nuevo o escríbanos por WhatsApp.', 7000);
