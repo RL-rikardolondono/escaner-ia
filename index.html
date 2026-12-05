@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escaner-IA · Fotos de documentos a PDF · SkyNet Genesis</title>
 <meta name="description" content="Tome una foto a un documento y conviértalo en PDF desde su celular. Sin anuncios y sin enviar sus documentos a ningún servidor.">
-<meta name="theme-color" content="#0B4F8A">
+<meta name="theme-color" content="#0B508B">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icono.svg">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--azul:#0B4F8A;--azul2:#1867B0;--verde:#14A38B;--verde-o:#0E8571;--wa:#1F8A4C;--fondo:#F4F8FB;--sup:#FFFFFF;--texto:#1C2B39;--suave:#5D6B78;--borde:#DCE5EE;--fazul:#E8F1FA;--fverde:#E3F6F2;--ambar:#E0A21A}
+:root{--azul:#0B508B;--azul2:#1866B0;--verde:#1866B0;--verde-o:#13599C;--wa:#1F8A4C;--fondo:#F4F8FB;--sup:#FFFFFF;--texto:#1C2B39;--suave:#5D6B78;--borde:#DCE5EE;--fazul:#E8F1FA;--fverde:#E8F1FA;--ambar:#E0A21A}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
 body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
@@ -62,7 +62,7 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 .lienzo-caja{position:relative;background:#26323d;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center;min-height:260px}
 .lienzo-caja canvas{display:block;max-width:100%}
 .lienzo-caja svg.capa{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.manija{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(20,163,139,.28);border:3px solid #fff;box-shadow:0 0 0 2px var(--verde),0 3px 10px rgba(0,0,0,.35);touch-action:none;cursor:grab;z-index:3}
+.manija{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(24,102,176,.28);border:3px solid #fff;box-shadow:0 0 0 2px var(--verde),0 3px 10px rgba(0,0,0,.35);touch-action:none;cursor:grab;z-index:3}
 .manija::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff}
 .lupa{position:absolute;width:110px;height:110px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.45);pointer-events:none;display:none;z-index:4;overflow:hidden;background:#000}
 .lupa canvas{width:100%;height:100%}
@@ -85,14 +85,14 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 label.campo{display:block;font-weight:600;font-size:14.5px;margin:12px 0 6px}
 .nota{font-size:13px;color:var(--suave);margin-top:5px;line-height:1.4}
 .aviso-ok{background:var(--fverde);border:1px solid #bfe9df;color:#0b5e50;border-radius:12px;padding:12px 14px;line-height:1.45;font-size:15px}
-.aviso-info{background:var(--fazul);border:1px solid #cfe0f1;color:#0B4F8A;border-radius:12px;padding:12px 14px;line-height:1.45;font-size:15px}
+.aviso-info{background:var(--fazul);border:1px solid #cfe0f1;color:#0B508B;border-radius:12px;padding:12px 14px;line-height:1.45;font-size:15px}
 .precio{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:46px;font-weight:700;color:var(--azul);line-height:1}
 .lista-chk{list-style:none;padding:0;margin:12px 0}
 .lista-chk li{padding:6px 0 6px 30px;position:relative;line-height:1.4}
 .lista-chk li::before{content:"✓";position:absolute;left:4px;top:5px;color:var(--verde);font-weight:800;font-size:18px}
 footer.pie{max-width:760px;margin:0 auto;padding:4px 14px 30px;font-size:12.5px;color:var(--suave);text-align:center;line-height:1.55}
 footer.pie a{color:var(--azul)}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0B4F8A;color:#fff;font-weight:700;font-size:16px;padding:15px 20px;border-radius:14px;box-shadow:0 8px 26px rgba(11,79,138,.35);z-index:80;opacity:0;pointer-events:none;transition:all .25s;max-width:calc(100% - 28px);text-align:center;line-height:1.35}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0B508B;color:#fff;font-weight:700;font-size:16px;padding:15px 20px;border-radius:14px;box-shadow:0 8px 26px rgba(11,79,138,.35);z-index:80;opacity:0;pointer-events:none;transition:all .25s;max-width:calc(100% - 28px);text-align:center;line-height:1.35}
 .toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
 .cargando{position:fixed;inset:0;background:rgba(244,248,251,.92);z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:20px}
 .cargando.ver{display:flex}
@@ -130,7 +130,7 @@ input[type=file]{display:none}
   <div class="hero">
     <h1>Su celular ahora es un escáner</h1>
     <p>Tome una foto a cualquier documento. Escaner-IA encuentra la hoja, la endereza, la deja nítida y le entrega un PDF listo para enviar.</p>
-    <svg class="hoja" viewBox="0 0 100 130" aria-hidden="true"><rect x="5" y="5" width="90" height="120" rx="8" fill="#fff"/><rect x="18" y="25" width="64" height="6" rx="3" fill="#0B4F8A"/><rect x="18" y="42" width="64" height="6" rx="3" fill="#0B4F8A"/><rect x="18" y="59" width="44" height="6" rx="3" fill="#0B4F8A"/></svg>
+    <svg class="hoja" viewBox="0 0 100 130" aria-hidden="true"><rect x="5" y="5" width="90" height="120" rx="8" fill="#fff"/><rect x="18" y="25" width="64" height="6" rx="3" fill="#0B508B"/><rect x="18" y="42" width="64" height="6" rx="3" fill="#0B508B"/><rect x="18" y="59" width="44" height="6" rx="3" fill="#0B508B"/></svg>
   </div>
 
   <div class="tarjeta pila" id="cajaBorrador" style="display:none">
@@ -185,7 +185,7 @@ input[type=file]{display:none}
   <p class="ayuda" id="txtDeteccion" style="margin:0 0 10px">Arrastre los cuatro círculos verdes hasta las esquinas de la hoja.</p>
   <div class="lienzo-caja" id="cajaBordes">
     <canvas id="cvBordes"></canvas>
-    <svg class="capa" id="capaBordes"><polygon id="poliBordes" fill="rgba(20,163,139,.18)" stroke="#14A38B" stroke-width="3"/></svg>
+    <svg class="capa" id="capaBordes"><polygon id="poliBordes" fill="rgba(24,102,176,.18)" stroke="#1866B0" stroke-width="3"/></svg>
     <div class="lupa" id="lupa"><canvas id="cvLupa" width="220" height="220"></canvas></div>
   </div>
   <div class="fila herr" style="margin-top:12px">

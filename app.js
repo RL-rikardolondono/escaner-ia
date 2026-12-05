@@ -493,7 +493,7 @@ function lupa(p, r) {
   const sx = p.x * vistaB.width, sy = p.y * vistaB.height, lado = (vistaB.width / r.w) * tam / zoom;
   x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
   x.drawImage(vistaB, sx - lado / 2, sy - lado / 2, lado, lado, 0, 0, c.width, c.height);
-  x.strokeStyle = '#14A38B'; x.lineWidth = 3; x.beginPath();
+  x.strokeStyle = '#1866B0'; x.lineWidth = 3; x.beginPath();
   x.moveTo(c.width / 2 - 18, c.height / 2); x.lineTo(c.width / 2 + 18, c.height / 2);
   x.moveTo(c.width / 2, c.height / 2 - 18); x.lineTo(c.width / 2, c.height / 2 + 18); x.stroke();
 }
