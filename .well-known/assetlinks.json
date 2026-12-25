@@ -1,1 +1,17 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.skynetgenesis.escaneria","sha256_cert_fingerprints":["58:A2:86:5B:10:F5:D7:DC:9C:FE:88:65:9F:5C:1B:38:F5:E4:2C:47:1C:B7:ED:AC:E1:31:66:FE:19:42:9F:87"]}}]
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.skynetgenesis.escaneria",
+   "sha256_cert_fingerprints": [
+    "58:A2:86:5B:10:F5:D7:DC:9C:FE:88:65:9F:5C:1B:38:F5:E4:2C:47:1C:B7:ED:AC:E1:31:66:FE:19:42:9F:87",
+    "11:CA:05:16:88:7F:60:AA:0B:56:13:E5:0B:9D:3E:83:DB:E0:68:1A:2B:B0:74:14:BD:AE:6C:07:B8:99:2D:72",
+    "19:18:D7:F7:79:70:F1:F8:B1:2B:7D:F7:09:47:62:8A:6F:AF:9A:55:72:EE:F0:2E:AE:73:79:40:81:78:02:39",
+    "4C:AD:24:26:DD:8F:71:EB:62:BC:84:9B:00:98:AF:0E:63:1E:09:46:BF:82:6D:CA:CF:DC:AF:FD:EB:F4:80:8D"
+   ]
+  }
+ }
+]
