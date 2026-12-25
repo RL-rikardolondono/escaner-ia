@@ -1,0 +1,43 @@
+{
+ "packageId": "com.skynetgenesis.escaneria",
+ "host": "escaner-ia.skynetgenesis.com",
+ "name": "Escaner-IA",
+ "launcherName": "Escaner-IA",
+ "display": "standalone",
+ "themeColor": "#0B508B",
+ "themeColorDark": "#0B508B",
+ "navigationColor": "#0B508B",
+ "navigationColorDark": "#0B508B",
+ "navigationDividerColor": "#0B508B",
+ "navigationDividerColorDark": "#0B508B",
+ "backgroundColor": "#F4F8FB",
+ "enableNotifications": false,
+ "startUrl": "/?src=play",
+ "iconUrl": "https://escaner-ia.skynetgenesis.com/icono-512.png",
+ "maskableIconUrl": "https://escaner-ia.skynetgenesis.com/icono-512-m.png",
+ "splashScreenFadeOutDuration": 300,
+ "signingKey": {
+  "path": "/tmp/sin-firma.keystore",
+  "alias": "escaner"
+ },
+ "appVersionCode": 1,
+ "appVersion": "1.0.0",
+ "shortcuts": [],
+ "generatorApp": "bubblewrap-cli",
+ "webManifestUrl": "https://escaner-ia.skynetgenesis.com/manifest.webmanifest",
+ "fallbackType": "customtabs",
+ "features": {
+  "playBilling": {
+   "enabled": true
+  }
+ },
+ "alphaDependencies": {
+  "enabled": false
+ },
+ "enableSiteSettingsShortcut": true,
+ "isChromeOSOnly": false,
+ "isMetaQuest": false,
+ "fullScopeUrl": "https://escaner-ia.skynetgenesis.com/",
+ "minSdkVersion": 24,
+ "orientation": "default"
+}
